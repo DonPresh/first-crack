@@ -1,0 +1,235 @@
+/* The photobooth: camera frame, theme chips, shutter and the film strip. */
+
+@keyframes pop {
+  0% {
+    transform: scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+.booth {
+  position: relative;
+  min-height: 100svh;
+  color: var(--paper);
+  padding: 110px var(--pad) 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.booth__head {
+  display: grid;
+  grid-gap: 12px;
+  gap: 12px;
+  justify-items: center;
+  max-width: 620px;
+}
+
+.booth__head p {
+  font-size: 19px;
+  opacity: 0.85;
+}
+
+.booth__themes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.booth__screen {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #12050a;
+}
+
+.booth__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient( 90deg, #1b070d 0 24px, #22080f 24px 48px );
+}
+
+.booth__placeholder span {
+  font-size: 30px;
+  color: var(--mint);
+}
+
+.booth__video {
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.booth__overlay,
+.booth__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.booth__overlay {
+  pointer-events: none;
+}
+
+.booth__crack {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 64px;
+  fill: var(--mint);
+  stroke: var(--wine);
+  stroke-width: 8;
+  paint-order: stroke;
+}
+
+.booth__count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 180px;
+  font-weight: 800;
+  color: var(--paper);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+}
+
+.booth__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: flash 0.3s ease-out forwards;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.booth__film {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.booth__film span {
+  width: 44px;
+  height: 33px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(246, 239, 228, 0.6);
+  background-size: cover;
+  background-position: 50%;
+}
+
+.booth__controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 18px;
+  min-height: 76px;
+}
+
+.booth__controls .btn {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.booth__controls .btn--primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--wine);
+}
+
+.booth__upload input {
+  display: none;
+}
+
+.booth__upload {
+  cursor: pointer;
+}
+
+.booth__shutter {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 4px solid var(--paper);
+  display: grid;
+  place-items: center;
+}
+
+.booth__shutter span {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--mint);
+  transition: transform 0.15s;
+}
+
+.booth__shutter:active span {
+  transform: scale(0.88);
+}
+
+.booth__note {
+  opacity: 0.7;
+  margin-top: 12px;
+}
+
+.booth__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: cardIn 0.6s both;
+}
+
+.booth__strip {
+  width: min(320px, 80vw);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  transform: rotate(-2deg);
+}
+
+.booth__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.booth__actions .btn {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.booth__actions .btn--primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--wine);
+}
+
+.booth__head h2 {
+  font-size: clamp(48px, 7vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--mint);
+  font-variation-settings: "wdth" 80;
+  font-weight: 400;
+}
+
+.booth__cabin {
+  background: var(--burgundy);
+  padding: 22px;
+  border-radius: 28px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  width: min(760px, 100%, calc((100svh - 420px) * 1.333 + 44px));
+}
